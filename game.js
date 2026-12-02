@@ -39,24 +39,24 @@ var LEVELS = [
     },
     {
         name: 'Rolling Ruins',
-        platforms: [[10,485,'platform2'],[175,405,'platform'],[340,325,'platform2'],[505,245,'platform'],[670,205,'platform2'],[150,365,'platform']],
+        platforms: [[10,485,'platform2'],[175,425,'platform'],[340,365,'platform2'],[505,305,'platform'],[670,245,'platform2'],[505,185,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3,4],
         exitPlatform: 5
     },
     {
         name: 'Crystal Cavern',
-        platforms: [[10,485,'platform'],[175,405,'platform2'],[340,325,'platform'],[505,245,'platform2'],[670,205,'platform'],[150,365,'platform2'],[430,445,'platform']],
+        platforms: [[10,485,'platform'],[175,425,'platform2'],[340,365,'platform'],[505,305,'platform2'],[670,245,'platform'],[505,185,'platform2'],[340,125,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3,4,5],
         exitPlatform: 6
     },
     {
         name: 'Sky Temple',
-        platforms: [[10,485,'platform2'],[175,405,'platform'],[340,325,'platform2'],[505,245,'platform'],[675,165,'platform2'],[150,365,'platform'],[430,445,'platform2']],
+        platforms: [[10,485,'platform2'],[175,440,'platform'],[340,395,'platform2'],[505,350,'platform'],[670,305,'platform2'],[505,260,'platform'],[340,215,'platform2'],[175,170,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
-        hazards: [0,1,2,3,4,5],
-        exitPlatform: 6
+        hazards: [0,1,2,3,4,5,6],
+        exitPlatform: 7
     }
 ];
 
