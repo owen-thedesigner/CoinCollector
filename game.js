@@ -39,7 +39,7 @@ var LEVELS = [
     },
     {
         name: 'Rolling Ruins',
-        platforms: [[40,485,'platform2'],[250,405,'platform'],[465,325,'platform2'],[630,245,'platform'],[440,165,'platform2'],[225,245,'platform']],
+        platforms: [[40,485,'platform2'],[250,405,'platform'],[465,325,'platform2'],[620,245,'platform'],[440,165,'platform2'],[225,245,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3,4],
         exitPlatform: 5
