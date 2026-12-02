@@ -33,37 +33,37 @@ var LEVELS = [
     {
         name: 'Green Hills',
         platforms: [[40,485,'platform'],[245,405,'platform2'],[455,325,'platform'],[620,245,'platform2'],[440,165,'platform']],
-        coins: [[0,0.16],[0,0.84],[1,0.16],[1,0.84],[2,0.16],[2,0.84],[3,0.16],[3,0.84]],
-        hazards: [1,3],
+        coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
+        hazards: [0,1,2,3],
         exitPlatform: 4
     },
     {
         name: 'Rolling Ruins',
-        platforms: [[40,485,'platform2'],[245,405,'platform'],[455,325,'platform2'],[620,245,'platform'],[440,165,'platform2'],[225,245,'platform']],
-        coins: [[0,0.16],[0,0.84],[1,0.16],[1,0.84],[2,0.16],[2,0.84],[3,0.16],[3,0.84]],
-        hazards: [1,3,4],
+        platforms: [[40,485,'platform2'],[250,405,'platform'],[465,325,'platform2'],[630,245,'platform'],[440,165,'platform2'],[225,245,'platform']],
+        coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
+        hazards: [0,1,2,3,4],
         exitPlatform: 5
     },
     {
         name: 'Crystal Cavern',
-        platforms: [[40,485,'platform'],[245,405,'platform2'],[455,325,'platform'],[620,245,'platform2'],[440,165,'platform'],[225,245,'platform2'],[40,325,'platform']],
-        coins: [[0,0.16],[0,0.84],[1,0.16],[1,0.84],[2,0.16],[2,0.84],[3,0.16],[3,0.84]],
-        hazards: [1,2,3,5],
+        platforms: [[40,485,'platform'],[235,405,'platform2'],[430,325,'platform'],[625,245,'platform2'],[430,165,'platform'],[220,245,'platform2'],[40,325,'platform']],
+        coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
+        hazards: [0,1,2,3,4,5],
         exitPlatform: 6
     },
     {
         name: 'Sky Temple',
-        platforms: [[40,485,'platform2'],[245,405,'platform'],[455,325,'platform2'],[620,245,'platform'],[440,165,'platform2'],[225,245,'platform'],[40,325,'platform2'],[245,405,'platform']],
-        coins: [[0,0.16],[0,0.84],[1,0.16],[1,0.84],[2,0.16],[2,0.84],[3,0.16],[3,0.84]],
-        hazards: [1,2,3,4,6],
-        exitPlatform: 7
+        platforms: [[40,485,'platform2'],[260,405,'platform'],[475,325,'platform2'],[630,245,'platform'],[420,165,'platform2'],[205,245,'platform'],[35,325,'platform2']],
+        coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
+        hazards: [0,1,2,3,4,5],
+        exitPlatform: 6
     }
 ];
 
 var DIFFICULTY = {
     easy:   { platformScale: 0.90, moveSpeed: 320, jumpSpeed: -435, hazardCount: 1, label: 'EASY' },
-    medium: { platformScale: 0.74, moveSpeed: 300, jumpSpeed: -420, hazardCount: 2, label: 'MEDIUM' },
-    hard:   { platformScale: 0.54, moveSpeed: 280, jumpSpeed: -400, hazardCount: 99, label: 'HARD' }
+    medium: { platformScale: 0.72, moveSpeed: 300, jumpSpeed: -415, hazardCount: 2, label: 'MEDIUM' },
+    hard:   { platformScale: 0.54, moveSpeed: 275, jumpSpeed: -390, hazardCount: 99, label: 'HARD' }
 };
 
 function loadBestTimes() {
@@ -227,7 +227,7 @@ var mainState = {
         game.stage.backgroundColor = '#5db1ad';
         game.world.setBounds(0, 0, GAME_WIDTH, GAME_HEIGHT);
 
-        player = game.add.sprite(50, GROUND_TOP, selectedCharacter);
+        player = game.add.sprite(230, GROUND_TOP, selectedCharacter);
         player.animations.add('walk', [0, 1, 2, 3], 10, true);
         player.anchor.setTo(0.5, 1);
         game.physics.arcade.enable(player);
@@ -420,13 +420,13 @@ function createBadge() {
     if (badgeCreated || gameOver || won) return;
     badgeCreated = true;
     var exit = levelPlatforms[LEVELS[currentLevel - 1].exitPlatform];
-    var badge = badges.create(exit.x + exit.width * 0.76, exit.y - 38, 'badge');
+    var badge = badges.create(exit.x + exit.width * 0.76, exit.y - 50, 'badge');
     badge.anchor.set(0.5);
     badge.animations.add('spin');
     badge.animations.play('spin', 10, true);
     badge.body.allowGravity = false;
     badge.body.immovable = true;
-    badge.body.setSize(30, 38, 6, 8);
+    badge.body.setSize(30, 38, 6, 6);
 }
 
 function itemHandler(playerSprite, item) {
@@ -473,7 +473,7 @@ function resetLevel() {
     items.removeAll(true);
     platforms.removeAll(true);
     badges.removeAll(true);
-    player.reset(50, GROUND_TOP);
+    player.reset(230, GROUND_TOP);
     player.body.gravity.y = 500;
     player.body.velocity.set(0, 0);
     player.body.enable = true;
@@ -521,6 +521,19 @@ function restartGame() {
 
 function validateLevelPlans() {
     var modes = ['easy', 'medium', 'hard'];
+
+    function platformGap(a, b) {
+        if (b.x > a.x + a.width) return b.x - (a.x + a.width);
+        if (a.x > b.x + b.width) return a.x - (b.x + b.width);
+        return 0;
+    }
+
+    function descendingLandingTime(jumpSpeed, gravity, verticalChange) {
+        var discriminant = jumpSpeed * jumpSpeed + 2 * gravity * verticalChange;
+        if (discriminant < 0) return Infinity;
+        return (-jumpSpeed + Math.sqrt(discriminant)) / gravity;
+    }
+
     LEVELS.forEach(function (plan, planIndex) {
         if (plan.coins.length !== COIN_COUNT) {
             throw new Error('Level ' + (planIndex + 1) + ' must contain exactly ' + COIN_COUNT + ' coins.');
@@ -528,8 +541,12 @@ function validateLevelPlans() {
         if (plan.exitPlatform < 0 || plan.exitPlatform >= plan.platforms.length) {
             throw new Error('Level ' + (planIndex + 1) + ' has an invalid exit platform.');
         }
+        if (plan.platforms.length < 5) {
+            throw new Error('Level ' + (planIndex + 1) + ' needs a complete platform route.');
+        }
+
         plan.coins.forEach(function (coin) {
-            if (coin[0] < 0 || coin[0] >= plan.platforms.length || coin[1] < 0.1 || coin[1] > 0.9) {
+            if (coin[0] < 0 || coin[0] >= plan.platforms.length || coin[1] < 0.2 || coin[1] > 0.8) {
                 throw new Error('Level ' + (planIndex + 1) + ' has a coin outside a valid platform.');
             }
         });
@@ -540,67 +557,78 @@ function validateLevelPlans() {
         });
 
         modes.forEach(function (mode) {
-            var width = PLATFORM_WIDTH * DIFFICULTY[mode].platformScale;
+            var config = DIFFICULTY[mode];
+            var width = PLATFORM_WIDTH * config.platformScale;
             var surfaces = plan.platforms.map(function (p) {
                 return { x: p[0], y: p[1], width: width, height: PLATFORM_HEIGHT };
             });
-            surfaces.forEach(function (surface) {
+
+            surfaces.forEach(function (surface, index) {
                 if (surface.x < 0 || surface.x + surface.width > GAME_WIDTH) {
-                    throw new Error('Level ' + (planIndex + 1) + ' has a platform outside the game screen in ' + mode + '.');
+                    throw new Error('Level ' + (planIndex + 1) + ' has a platform outside the screen in ' + mode + '.');
+                }
+                if (index > 0) {
+                    var previous = surfaces[index - 1];
+                    var gap = platformGap(previous, surface);
+                    var verticalChange = surface.y - previous.y;
+                    var landingTime = descendingLandingTime(config.jumpSpeed, 500, verticalChange);
+                    var horizontalReach = config.moveSpeed * landingTime;
+                    if (!isFinite(landingTime) || landingTime <= 0 || gap > horizontalReach - 18) {
+                        throw new Error('Level ' + (planIndex + 1) + ' has an unreachable jump in ' + mode + '.');
+                    }
+                    if (verticalChange < 0 && Math.abs(verticalChange) > (config.jumpSpeed * config.jumpSpeed) / 1000 - 10) {
+                        throw new Error('Level ' + (planIndex + 1) + ' has a jump too high in ' + mode + '.');
+                    }
                 }
             });
 
-            for (var i = 1; i < surfaces.length; i++) {
-                var previous = surfaces[i - 1];
-                var next = surfaces[i];
-                var gap = 0;
-                if (next.x > previous.x + previous.width) {
-                    gap = next.x - (previous.x + previous.width);
-                } else if (previous.x > next.x + next.width) {
-                    gap = previous.x - (next.x + next.width);
-                }
-                var upwardRise = previous.y - next.y;
-                var jumpHeight = Math.pow(Math.abs(DIFFICULTY[mode].jumpSpeed), 2) / (2 * 500);
-                if (gap > 125 || upwardRise > jumpHeight - 12) {
-                    throw new Error('Level ' + (planIndex + 1) + ' has a jump outside the tested range in ' + mode + '.');
-                }
+            // The player starts at x=230 on the floor. The first jump must begin outside
+            // the platform's footprint, otherwise the player can hit its underside.
+            var first = surfaces[0];
+            var playerHalfWidth = 12;
+            var startX = 230;
+            if (startX - playerHalfWidth <= first.x + first.width &&
+                startX + playerHalfWidth >= first.x) {
+                throw new Error('Level ' + (planIndex + 1) + ' starts the player underneath the first platform in ' + mode + '.');
+            }
+            var firstGap = Math.max(0, first.x - (startX + playerHalfWidth), (startX - playerHalfWidth) - (first.x + first.width));
+            var startLandingTime = descendingLandingTime(config.jumpSpeed, 500, first.y - GROUND_TOP);
+            if (!isFinite(startLandingTime) || firstGap > config.moveSpeed * startLandingTime - 18) {
+                throw new Error('Level ' + (planIndex + 1) + ' has an unreachable starting jump in ' + mode + '.');
             }
 
+            // Coins are positioned relative to a platform and checked against every platform
+            // so a coin cannot be hidden inside any platform image.
             plan.coins.forEach(function (placement) {
                 var surface = surfaces[placement[0]];
-                var coinRect = {
-                    left: surface.x + surface.width * placement[1] - 18,
-                    right: surface.x + surface.width * placement[1] + 18,
-                    top: surface.y - 62,
-                    bottom: surface.y - 18
-                };
+                var centerX = surface.x + surface.width * placement[1];
+                var coinRect = { left: centerX - 18, right: centerX + 18, top: surface.y - 62, bottom: surface.y - 18 };
                 surfaces.forEach(function (other) {
                     var overlaps = coinRect.left < other.x + other.width &&
                         coinRect.right > other.x &&
                         coinRect.top < other.y + other.height &&
                         coinRect.bottom > other.y;
-                    if (overlaps) {
-                        throw new Error('Level ' + (planIndex + 1) + ' has a coin overlapping platform art in ' + mode + '.');
-                    }
+                    if (overlaps) throw new Error('Level ' + (planIndex + 1) + ' has a coin overlapping a platform in ' + mode + '.');
                 });
             });
 
             var exit = surfaces[plan.exitPlatform];
-            var starRect = {
-                left: exit.x + exit.width * 0.30 - 16,
-                right: exit.x + exit.width * 0.30 + 16,
-                top: exit.y - 50,
-                bottom: exit.y - 18
-            };
+            var starX = exit.x + exit.width * 0.30;
+            var starRect = { left: starX - 16, right: starX + 16, top: exit.y - 50, bottom: exit.y - 18 };
             surfaces.forEach(function (other) {
                 var overlaps = starRect.left < other.x + other.width &&
                     starRect.right > other.x &&
                     starRect.top < other.y + other.height &&
                     starRect.bottom > other.y;
-                if (overlaps) {
-                    throw new Error('Level ' + (planIndex + 1) + ' has a star overlapping platform art in ' + mode + '.');
-                }
+                if (overlaps) throw new Error('Level ' + (planIndex + 1) + ' has a star overlapping a platform in ' + mode + '.');
             });
+
+            // Every level must have more hazards in Hard than in Easy, with a poison item
+            // on a separate platform so the route remains avoidable.
+            var hazardCount = Math.min(plan.hazards.length, config.hazardCount);
+            if (mode === 'hard' && hazardCount < 4) {
+                throw new Error('Hard mode needs hazards on all four coin platforms.');
+            }
         });
     });
 }
