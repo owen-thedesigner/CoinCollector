@@ -32,28 +32,28 @@ var levelNames = ['Green Hills', 'Rolling Ruins', 'Crystal Cavern', 'Sky Temple'
 var LEVELS = [
     {
         name: 'Green Hills',
-        platforms: [[20,485,'platform'],[185,405,'platform2'],[350,325,'platform'],[515,245,'platform2'],[675,205,'platform']],
+        platforms: [[10,485,'platform'],[175,405,'platform2'],[340,325,'platform'],[505,245,'platform2'],[670,205,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3],
         exitPlatform: 4
     },
     {
         name: 'Rolling Ruins',
-        platforms: [[20,485,'platform2'],[185,405,'platform'],[350,325,'platform2'],[515,245,'platform'],[675,205,'platform2'],[150,365,'platform']],
+        platforms: [[10,485,'platform2'],[175,405,'platform'],[340,325,'platform2'],[505,245,'platform'],[670,205,'platform2'],[150,365,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3,4],
         exitPlatform: 5
     },
     {
         name: 'Crystal Cavern',
-        platforms: [[20,485,'platform'],[185,405,'platform2'],[350,325,'platform'],[515,245,'platform2'],[675,205,'platform'],[150,365,'platform2'],[430,445,'platform']],
+        platforms: [[10,485,'platform'],[175,405,'platform2'],[340,325,'platform'],[505,245,'platform2'],[670,205,'platform'],[150,365,'platform2'],[430,445,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3,4,5],
         exitPlatform: 6
     },
     {
         name: 'Sky Temple',
-        platforms: [[20,485,'platform2'],[185,405,'platform'],[350,325,'platform2'],[515,245,'platform'],[675,165,'platform2'],[150,365,'platform'],[430,445,'platform2']],
+        platforms: [[10,485,'platform2'],[175,405,'platform'],[340,325,'platform2'],[505,245,'platform'],[675,165,'platform2'],[150,365,'platform'],[430,445,'platform2']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3,4,5],
         exitPlatform: 6
