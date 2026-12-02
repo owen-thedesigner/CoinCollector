@@ -364,7 +364,7 @@ function addPlatforms() {
     plan.platforms.forEach(function (position) {
         var platform = platforms.create(position[0], position[1], position[2]);
         platform.scale.setTo(scale, 1);
-        platform.body.setSize(PLATFORM_WIDTH * scale, PLATFORM_HEIGHT, 0, 0);
+        platform.body.setSize(PLATFORM_WIDTH, PLATFORM_HEIGHT, 0, 0);
         platform.body.immovable = true;
         platform.body.allowGravity = false;
         levelPlatforms.push({
