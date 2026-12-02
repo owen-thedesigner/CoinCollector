@@ -39,21 +39,21 @@ var LEVELS = [
     },
     {
         name: 'Rolling Ruins',
-        platforms: [[10,485,'platform2'],[175,425,'platform'],[340,365,'platform2'],[505,305,'platform'],[670,245,'platform2'],[175,185,'platform']],
+        platforms: [[10,485,'platform2'],[175,425,'platform'],[340,365,'platform2'],[505,305,'platform'],[670,245,'platform2'],[175,155,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3,4],
         exitPlatform: 5
     },
     {
         name: 'Crystal Cavern',
-        platforms: [[10,485,'platform'],[175,425,'platform2'],[340,365,'platform'],[505,305,'platform2'],[670,245,'platform'],[175,185,'platform2'],[340,125,'platform']],
+        platforms: [[10,485,'platform'],[175,425,'platform2'],[340,365,'platform'],[505,305,'platform2'],[670,245,'platform'],[190,155,'platform2'],[10,140,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3,4,5],
         exitPlatform: 6
     },
     {
         name: 'Sky Temple',
-        platforms: [[10,485,'platform2'],[175,440,'platform'],[340,395,'platform2'],[505,350,'platform'],[670,305,'platform2'],[175,245,'platform'],[340,185,'platform2'],[505,125,'platform']],
+        platforms: [[10,485,'platform2'],[175,440,'platform'],[340,395,'platform2'],[505,350,'platform'],[670,305,'platform2'],[215,185,'platform'],[380,125,'platform2'],[10,140,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3,4,5,6],
         exitPlatform: 7
@@ -63,7 +63,7 @@ var LEVELS = [
 var DIFFICULTY = {
     easy:   { platformScale: 0.65, moveSpeed: 320, jumpSpeed: -435, hazardCount: 1, label: 'EASY' },
     medium: { platformScale: 0.58, moveSpeed: 300, jumpSpeed: -415, hazardCount: 2, label: 'MEDIUM' },
-    hard:   { platformScale: 0.48, moveSpeed: 270, jumpSpeed: -430, hazardCount: 99, label: 'HARD' }
+    hard:   { platformScale: 0.48, moveSpeed: 300, jumpSpeed: -450, hazardCount: 99, label: 'HARD' }
 };
 
 function loadBestTimes() {
@@ -227,7 +227,7 @@ var mainState = {
         game.stage.backgroundColor = '#5db1ad';
         game.world.setBounds(0, 0, GAME_WIDTH, GAME_HEIGHT);
 
-        player = game.add.sprite(230, GROUND_TOP, selectedCharacter);
+        player = game.add.sprite(155, GROUND_TOP, selectedCharacter);
         player.animations.add('walk', [0, 1, 2, 3], 10, true);
         player.anchor.setTo(0.5, 1);
         game.physics.arcade.enable(player);
@@ -473,7 +473,7 @@ function resetLevel() {
     items.removeAll(true);
     platforms.removeAll(true);
     badges.removeAll(true);
-    player.reset(230, GROUND_TOP);
+    player.reset(155, GROUND_TOP);
     player.body.gravity.y = 500;
     player.body.velocity.set(0, 0);
     player.body.enable = true;
@@ -586,7 +586,7 @@ function validateLevelPlans() {
             // the platform's footprint, otherwise the player can hit its underside.
             var first = surfaces[0];
             var playerHalfWidth = 12;
-            var startX = 230;
+            var startX = 155;
             if (startX - playerHalfWidth <= first.x + first.width &&
                 startX + playerHalfWidth >= first.x) {
                 throw new Error('Level ' + (planIndex + 1) + ' starts the player underneath the first platform in ' + mode + '.');
