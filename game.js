@@ -53,10 +53,10 @@ var LEVELS = [
     },
     {
         name: 'Sky Temple',
-        platforms: [[20,485,'platform2'],[185,405,'platform'],[350,325,'platform2'],[515,245,'platform'],[675,205,'platform2'],[470,365,'platform'],[400,445,'platform2'],[650,525,'platform']],
+        platforms: [[20,485,'platform2'],[185,405,'platform'],[350,325,'platform2'],[515,245,'platform'],[675,165,'platform2'],[150,365,'platform'],[430,445,'platform2']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
-        hazards: [0,1,2,3,4,5,6],
-        exitPlatform: 7
+        hazards: [0,1,2,3,4,5],
+        exitPlatform: 6
     }
 ];
 
