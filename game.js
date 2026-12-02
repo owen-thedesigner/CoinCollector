@@ -39,21 +39,21 @@ var LEVELS = [
     },
     {
         name: 'Rolling Ruins',
-        platforms: [[10,485,'platform2'],[175,425,'platform'],[340,365,'platform2'],[505,305,'platform'],[670,245,'platform2'],[505,185,'platform']],
+        platforms: [[10,485,'platform2'],[175,425,'platform'],[340,365,'platform2'],[505,305,'platform'],[670,245,'platform2'],[175,185,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3,4],
         exitPlatform: 5
     },
     {
         name: 'Crystal Cavern',
-        platforms: [[10,485,'platform'],[175,425,'platform2'],[340,365,'platform'],[505,305,'platform2'],[670,245,'platform'],[505,185,'platform2'],[340,125,'platform']],
+        platforms: [[10,485,'platform'],[175,425,'platform2'],[340,365,'platform'],[505,305,'platform2'],[670,245,'platform'],[175,185,'platform2'],[340,125,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3,4,5],
         exitPlatform: 6
     },
     {
         name: 'Sky Temple',
-        platforms: [[10,485,'platform2'],[175,440,'platform'],[340,395,'platform2'],[505,350,'platform'],[670,305,'platform2'],[340,260,'platform'],[175,215,'platform2'],[10,170,'platform']],
+        platforms: [[10,485,'platform2'],[175,440,'platform'],[340,395,'platform2'],[505,350,'platform'],[670,305,'platform2'],[175,245,'platform'],[340,185,'platform2'],[505,125,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3,4,5,6],
         exitPlatform: 7
@@ -63,7 +63,7 @@ var LEVELS = [
 var DIFFICULTY = {
     easy:   { platformScale: 0.65, moveSpeed: 320, jumpSpeed: -435, hazardCount: 1, label: 'EASY' },
     medium: { platformScale: 0.58, moveSpeed: 300, jumpSpeed: -415, hazardCount: 2, label: 'MEDIUM' },
-    hard:   { platformScale: 0.48, moveSpeed: 275, jumpSpeed: -390, hazardCount: 99, label: 'HARD' }
+    hard:   { platformScale: 0.48, moveSpeed: 270, jumpSpeed: -430, hazardCount: 99, label: 'HARD' }
 };
 
 function loadBestTimes() {
@@ -420,7 +420,7 @@ function createBadge() {
     if (badgeCreated || gameOver || won) return;
     badgeCreated = true;
     var exit = levelPlatforms[LEVELS[currentLevel - 1].exitPlatform];
-    var badge = badges.create(exit.x + exit.width * 0.76, exit.y - 50, 'badge');
+    var badge = badges.create(exit.x + exit.width * 0.76, exit.y - 38, 'badge');
     badge.anchor.set(0.5);
     badge.animations.add('spin');
     badge.animations.play('spin', 10, true);
