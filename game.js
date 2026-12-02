@@ -32,38 +32,38 @@ var levelNames = ['Green Hills', 'Rolling Ruins', 'Crystal Cavern', 'Sky Temple'
 var LEVELS = [
     {
         name: 'Green Hills',
-        platforms: [[40,485,'platform'],[245,405,'platform2'],[455,325,'platform'],[620,245,'platform2'],[440,165,'platform']],
+        platforms: [[20,485,'platform'],[185,405,'platform2'],[350,325,'platform'],[515,245,'platform2'],[675,205,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3],
         exitPlatform: 4
     },
     {
         name: 'Rolling Ruins',
-        platforms: [[40,485,'platform2'],[250,405,'platform'],[465,325,'platform2'],[620,245,'platform'],[440,165,'platform2'],[225,245,'platform']],
+        platforms: [[20,485,'platform2'],[185,405,'platform'],[350,325,'platform2'],[515,245,'platform'],[675,205,'platform2'],[470,365,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3,4],
         exitPlatform: 5
     },
     {
         name: 'Crystal Cavern',
-        platforms: [[40,485,'platform'],[235,405,'platform2'],[430,325,'platform'],[625,245,'platform2'],[430,165,'platform'],[220,245,'platform2'],[40,325,'platform']],
+        platforms: [[20,485,'platform'],[185,405,'platform2'],[350,325,'platform'],[515,245,'platform2'],[675,205,'platform'],[470,365,'platform2'],[400,445,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
         hazards: [0,1,2,3,4,5],
         exitPlatform: 6
     },
     {
         name: 'Sky Temple',
-        platforms: [[40,485,'platform2'],[260,405,'platform'],[455,325,'platform2'],[620,245,'platform'],[420,165,'platform2'],[205,245,'platform'],[35,325,'platform2']],
+        platforms: [[20,485,'platform2'],[185,405,'platform'],[350,325,'platform2'],[515,245,'platform'],[675,205,'platform2'],[470,365,'platform'],[400,445,'platform2'],[200,525,'platform']],
         coins: [[0,0.22],[0,0.78],[1,0.22],[1,0.78],[2,0.22],[2,0.78],[3,0.22],[3,0.78]],
-        hazards: [0,1,2,3,4,5],
-        exitPlatform: 6
+        hazards: [0,1,2,3,4,5,6],
+        exitPlatform: 7
     }
 ];
 
 var DIFFICULTY = {
-    easy:   { platformScale: 0.90, moveSpeed: 320, jumpSpeed: -435, hazardCount: 1, label: 'EASY' },
-    medium: { platformScale: 0.72, moveSpeed: 300, jumpSpeed: -415, hazardCount: 2, label: 'MEDIUM' },
-    hard:   { platformScale: 0.54, moveSpeed: 275, jumpSpeed: -390, hazardCount: 99, label: 'HARD' }
+    easy:   { platformScale: 0.65, moveSpeed: 320, jumpSpeed: -435, hazardCount: 1, label: 'EASY' },
+    medium: { platformScale: 0.58, moveSpeed: 300, jumpSpeed: -415, hazardCount: 2, label: 'MEDIUM' },
+    hard:   { platformScale: 0.48, moveSpeed: 275, jumpSpeed: -390, hazardCount: 99, label: 'HARD' }
 };
 
 function loadBestTimes() {
