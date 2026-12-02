@@ -63,7 +63,7 @@ var LEVELS = [
 var DIFFICULTY = {
     easy:   { platformScale: 0.90, moveSpeed: 320, jumpSpeed: -435, hazardCount: 1, label: 'EASY' },
     medium: { platformScale: 0.74, moveSpeed: 300, jumpSpeed: -420, hazardCount: 2, label: 'MEDIUM' },
-    hard:   { platformScale: 0.58, moveSpeed: 285, jumpSpeed: -405, hazardCount: 99, label: 'HARD' }
+    hard:   { platformScale: 0.54, moveSpeed: 280, jumpSpeed: -400, hazardCount: 99, label: 'HARD' }
 };
 
 function loadBestTimes() {
